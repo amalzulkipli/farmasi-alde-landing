@@ -1,6 +1,7 @@
 import { Fragment } from "react"
 
 import EarlyBirdBar from "./EarlyBirdBar"
+import EarlyBirdPrice from "./EarlyBirdPrice"
 
 const PACKAGES = [
   { key: "basic", name: "Basic", price: 55, was: 65 },
@@ -111,19 +112,7 @@ export default function EventPackages() {
                     }`}
                   >
                     <div className="text-[12px] font-semibold text-gray-900">{p.name}</div>
-                    {p.was && (
-                      <div className="text-[10.5px] text-gray-400 line-through">RM{p.was}</div>
-                    )}
-                    <div
-                      className={`leading-none ${
-                        hero ? "text-[19px] font-extrabold" : "text-[16px] font-bold"
-                      } text-gray-900`}
-                    >
-                      RM{p.price}
-                    </div>
-                    <div className="mt-1 inline-block rounded bg-[#00aced]/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0090c5]">
-                      Early Bird
-                    </div>
+                    <EarlyBirdPrice earlyPrice={p.price} normalPrice={p.was} hero={hero} />
                   </th>
                 )
               })}
