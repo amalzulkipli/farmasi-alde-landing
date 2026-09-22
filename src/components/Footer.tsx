@@ -17,7 +17,17 @@ const navigation = {
   ],
 }
 
-export default function Footer() {
+type Entity = {
+  name: string
+  registrationNumber: string
+}
+
+const defaultEntity: Entity = {
+  name: 'FARMASI ALDE SDN. BHD.',
+  registrationNumber: '202201018007 (1463704-M)',
+}
+
+export default function Footer({ entity = defaultEntity }: { entity?: Entity }) {
   return (
     <footer className="bg-gray-900">
       <div className="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
@@ -39,10 +49,10 @@ export default function Footer() {
         </nav>
         <div className="mt-10 text-center">
           <p className="text-sm leading-5 text-gray-400">
-            FARMASI ALDE SDN. BHD.
+            {entity.name}
           </p>
           <p className="text-xs leading-5 text-gray-400 mt-1">
-            202201018007 (1463704-M)
+            {entity.registrationNumber}
           </p>
           <p className="text-xs leading-5 text-gray-400 mt-4">
             &copy; {new Date().getFullYear()} Farmasi Alde. All rights reserved.
