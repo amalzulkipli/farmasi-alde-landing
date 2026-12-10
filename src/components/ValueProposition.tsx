@@ -22,9 +22,9 @@ const features = [
 
 export default function ValueProposition() {
   return (
-    <div className="py-24 sm:py-32 bg-[#00aced] md:bg-transparent">
+    <div className="py-24 sm:py-32 bg-primary md:bg-transparent">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#00aced] shadow-2xl overflow-hidden md:p-8 lg:p-16">
+        <div className="rounded-3xl bg-primary shadow-2xl overflow-hidden md:p-8 lg:p-16">
           <div className="p-8 md:p-0">
             {/* First Row */}
             <div className="grid md:grid-cols-5 gap-8 mb-12">

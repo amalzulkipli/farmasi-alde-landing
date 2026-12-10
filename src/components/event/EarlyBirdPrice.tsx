@@ -39,7 +39,7 @@ export default function EarlyBirdPrice({ earlyPrice, normalPrice, hero }: Props)
         RM{earlyBird ? earlyPrice : normalPrice}
       </div>
       {earlyBird && (
-        <div className="mt-1 inline-block rounded bg-[#00aced]/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0090c5]">
+        <div className="mt-1 inline-block rounded-sm bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0090c5]">
           Early Bird
         </div>
       )}

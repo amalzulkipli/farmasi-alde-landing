@@ -61,10 +61,10 @@ const HERO: Key = "premium"
 function Cell({ on, hero }: { on: boolean; hero: boolean }) {
   return (
     <td
-      className={`border-l px-2 py-2 text-center ${hero ? "bg-[#00aced]/[0.06]" : ""}`}
+      className={`border-l px-2 py-2 text-center ${hero ? "bg-primary/6" : ""}`}
     >
       {on ? (
-        <span className="text-[#00aced]" aria-label="termasuk">
+        <span className="text-primary" aria-label="termasuk">
           ✓
         </span>
       ) : (
@@ -80,7 +80,7 @@ export default function EventPackages() {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#00aced]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
           Banding Pakej
         </span>
         <span className="h-px flex-1 bg-gray-200" />
@@ -108,7 +108,7 @@ export default function EventPackages() {
                     key={p.key}
                     scope="col"
                     className={`min-w-[86px] border-l px-2 py-3 align-bottom ${
-                      hero ? "bg-[#00aced]/[0.06]" : ""
+                      hero ? "bg-primary/6" : ""
                     }`}
                   >
                     <div className="text-[12px] font-semibold text-gray-900">{p.name}</div>
@@ -167,7 +167,7 @@ export default function EventPackages() {
                 <td
                   key={p.key}
                   className={`border-l px-2 py-2 text-center text-[13px] font-bold text-gray-900 ${
-                    p.key === HERO ? "bg-[#00aced]/[0.06]" : ""
+                    p.key === HERO ? "bg-primary/6" : ""
                   }`}
                 >
                   {GROUPS.reduce(
@@ -182,7 +182,7 @@ export default function EventPackages() {
       </div>
 
       <p className="mt-2.5 text-[11.5px] leading-4 text-gray-500">
-        Premium ialah Basic dan lima ujian lagi, <b className="text-[#00aced]">tambah RM20 sahaja</b>.
+        Premium ialah Basic dan lima ujian lagi, <b className="text-primary">tambah RM20 sahaja</b>.
         Pro Male dan Pro Female termasuk semua ujian Premium, tambah penanda kanser mengikut
         jantina dan saringan HIV.
       </p>
