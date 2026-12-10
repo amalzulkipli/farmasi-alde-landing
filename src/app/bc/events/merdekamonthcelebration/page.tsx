@@ -35,7 +35,7 @@ export default function MerdekaScreeningPage() {
         {/* Register */}
         <section id="daftar" className="scroll-mt-20">
           <div className="mb-3 flex items-center gap-2.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#00aced]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
               Daftar
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -43,7 +43,7 @@ export default function MerdekaScreeningPage() {
           <RegistrationEmbed />
           <p className="mt-4 text-center text-[12.5px] text-gray-500">
             Pertanyaan{" "}
-            <a href="tel:+60178748600" className="font-semibold text-[#00aced]">
+            <a href="tel:+60178748600" className="font-semibold text-primary">
               017-874 8600
             </a>
           </p>

@@ -30,7 +30,7 @@ export default function ServicesGrid() {
     <div id="services" className="py-24 sm:py-32 bg-gray-50">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:text-center mb-16">
-          <h2 className="text-base font-semibold leading-7 text-[#00aced]">Our Services</h2>
+          <h2 className="text-base font-semibold leading-7 text-primary">Our Services</h2>
           <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             Comprehensive Healthcare Solutions
           </p>
@@ -43,7 +43,7 @@ export default function ServicesGrid() {
           {services.map((service) => (
             <div
               key={service.name}
-              className="group relative bg-white rounded-2xl p-6 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:bg-[#00aced] hover:text-white min-h-48"
+              className="group relative bg-white rounded-2xl p-6 shadow-xs overflow-hidden transition-all duration-300 hover:shadow-lg hover:bg-primary hover:text-white min-h-48"
             >
               <div className="relative z-10">
                 <h3 className="text-xl font-semibold text-gray-900 group-hover:text-white mb-2">

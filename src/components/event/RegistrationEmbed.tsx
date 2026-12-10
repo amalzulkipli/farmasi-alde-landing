@@ -52,7 +52,7 @@ export default function RegistrationEmbed() {
           </p>
           <a
             href={DIRECT_URL}
-            className="mt-4 inline-block rounded-lg bg-[#00aced] px-6 py-3 font-bold text-white"
+            className="mt-4 inline-block rounded-lg bg-primary px-6 py-3 font-bold text-white"
           >
             Daftar Sekarang
           </a>
@@ -61,7 +61,7 @@ export default function RegistrationEmbed() {
 
       <noscript>
         <div className="rounded-2xl border bg-white p-6 text-center">
-          <a href={DIRECT_URL} className="font-bold text-[#00aced]">
+          <a href={DIRECT_URL} className="font-bold text-primary">
             Daftar Sekarang
           </a>
         </div>

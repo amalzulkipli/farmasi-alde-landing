@@ -34,11 +34,11 @@ const locations = [
 
 export default function Locations() {
   return (
-    <div id="locations" className="py-24 sm:py-32 bg-gradient-to-b from-white to-gray-50">
+    <div id="locations" className="py-24 sm:py-32 bg-linear-to-b from-white to-gray-50">
       <span id="contact" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:text-center mb-16">
-          <h2 className="text-base font-semibold leading-7 text-[#00aced]">Our Locations</h2>
+          <h2 className="text-base font-semibold leading-7 text-primary">Our Locations</h2>
           <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             Visit Us Today
           </p>
@@ -66,36 +66,36 @@ export default function Locations() {
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">{location.name}</h3>
                 <div className="space-y-4">
                   <div className="flex items-start">
-                    <MapPin className="h-6 w-6 text-[#00aced] flex-shrink-0 mt-1 mr-3" />
+                    <MapPin className="h-6 w-6 text-primary shrink-0 mt-1 mr-3" />
                     <p className="text-gray-600">{location.address}</p>
                   </div>
                   <div className="flex items-center">
-                    <Clock className="h-6 w-6 text-[#00aced] flex-shrink-0 mr-3" />
+                    <Clock className="h-6 w-6 text-primary shrink-0 mr-3" />
                     <p className="text-gray-600">{location.hours}</p>
                   </div>
                   <div className="flex items-center">
-                    <Phone className="h-6 w-6 text-[#00aced] flex-shrink-0 mr-3" />
-                    <Link href={`tel:${location.phone.replace(/\s/g, '')}`} className="text-gray-600 hover:text-[#00aced] transition-colors">
+                    <Phone className="h-6 w-6 text-primary shrink-0 mr-3" />
+                    <Link href={`tel:${location.phone.replace(/\s/g, '')}`} className="text-gray-600 hover:text-primary transition-colors">
                       {location.phone}
                     </Link>
                   </div>
                   <div className="flex items-center">
-                    <Mail className="h-6 w-6 text-[#00aced] flex-shrink-0 mr-3" />
-                    <Link href={`mailto:${location.email}`} className="text-gray-600 hover:text-[#00aced] transition-colors break-all">
+                    <Mail className="h-6 w-6 text-primary shrink-0 mr-3" />
+                    <Link href={`mailto:${location.email}`} className="text-gray-600 hover:text-primary transition-colors break-all">
                       {location.email}
                     </Link>
                   </div>
                 </div>
                 <div className="mt-8 flex justify-start space-x-4">
-                  <Link href={location.social.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00aced] transition-colors">
+                  <Link href={location.social.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
                     <Facebook className="h-6 w-6" />
                     <span className="sr-only">Facebook</span>
                   </Link>
-                  <Link href={location.social.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00aced] transition-colors">
+                  <Link href={location.social.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
                     <Instagram className="h-6 w-6" />
                     <span className="sr-only">Instagram</span>
                   </Link>
-                  <Link href={location.social.tiktok} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00aced] transition-colors">
+                  <Link href={location.social.tiktok} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
                       <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
                     </svg>

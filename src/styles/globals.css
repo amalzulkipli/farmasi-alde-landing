@@ -1,32 +1,199 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-nunito-sans), sans-serif;
+  --font-serif: var(--font-nunito), serif;
+  --font-heading: var(--font-nunito), sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-sky: var(--sky);
+  --color-cyan: var(--cyan);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info-foreground: var(--info-foreground);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 @layer base {
+  /* Farmasi Alde brand: cyan #00ACED, navy #16215B, light blue #E0E9F8, mint #18E3A1, amber #FDC35F.
+     Buttons are navy with white text; cyan stays a fill (logo, focus ring, icons), never type. */
   :root {
-    --radius: 0.5rem;
-    
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --radius: 0.625rem;
+    --navy: #16215b;
+    --mint: #18e3a1;
+    --amber: #fdc35f;
+    --sky: #e0e9f8;
+    --cyan: #00aced;
+
+    --background: #ffffff;
+    --foreground: #16215b;
+    --card: #ffffff;
+    --card-foreground: #16215b;
+    --popover: #ffffff;
+    --popover-foreground: #16215b;
+    --primary: #16215b;
+    --primary-foreground: #ffffff;
+    --secondary: #e0e9f8;
+    --secondary-foreground: #16215b;
+    --muted: #f2f5fb;
+    --muted-foreground: #4f5a86;
+    --accent: #e0e9f8;
+    --accent-foreground: #16215b;
+    --destructive: oklch(0.577 0.245 27.325);
+    --success: oklch(0.627 0.17 149);
+    --warning: oklch(0.769 0.165 70.08);
+    --info: #00aced;
+    --border: #dbe2f0;
+    --input: #dbe2f0;
+    --ring: #00aced;
   }
 }
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --destructive-foreground: var(--color-red-800);
+  --success-foreground: var(--color-emerald-900);
+  --info-foreground: #16215b;
+  --warning-foreground: var(--color-yellow-900);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* "Ask us about" chips: constant motion, so linear. Pauses on hover or keyboard focus. */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Motion tokens (Emil Kowalski): strong ease-out for UI, iOS-like curve for drawers. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee{overflow-x:auto;mask-image:none}
+  .marquee-track{animation:none}
+  .marquee-track>ul[aria-hidden]{display:none}
+  html { scroll-behavior: auto; }
+  [data-slot="accordion-content"] { animation: none; }
+  [data-slot="sheet-content"] {
+    --tw-enter-translate-x: 0;
+    --tw-exit-translate-x: 0;
+    --tw-enter-translate-y: 0;
+    --tw-exit-translate-y: 0;
+  }
+  [data-slot="accordion-trigger-icon"],
+  [data-slot="button"] { transition: none; }
+  [data-menu-panel],
+  [data-menu-link] {
+    transition-property: opacity, visibility;
+    translate: none;
+    scale: none;
+    clip-path: none;
+  }
+}
+
 body {
-  color: rgb(var(--foreground-rgb));
+  color: var(--foreground);
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-nunito);
+}
+/*
+  ---break---
+*/
+.dark {
+  --primary: #ffffff;
+  --primary-foreground: #16215b;
+  --foreground: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.72);
+  --destructive-foreground: var(--color-red-600);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-600);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-600);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-600);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
 }

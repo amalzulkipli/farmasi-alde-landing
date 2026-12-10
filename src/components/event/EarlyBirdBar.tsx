@@ -35,7 +35,7 @@ export default function EarlyBirdBar() {
       className={`rounded-lg border px-4 py-3 text-center ${
         expired
           ? "border-gray-200 bg-gray-50"
-          : "border-[#00aced]/30 bg-[#00aced]/[0.07]"
+          : "border-primary/30 bg-primary/[0.07]"
       }`}
     >
       {expired ? (
@@ -45,7 +45,7 @@ export default function EarlyBirdBar() {
       ) : (
         <>
           <p className="text-[13px] text-gray-800">
-            <span className="font-bold text-[#00aced]">Harga Early Bird</span> tamat{" "}
+            <span className="font-bold text-primary">Harga Early Bird</span> tamat{" "}
             <b>20 September 2026</b>
           </p>
           {daysLeft !== null && (

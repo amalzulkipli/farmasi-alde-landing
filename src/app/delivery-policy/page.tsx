@@ -48,13 +48,13 @@ export default function DeliveryPolicyPage() {
               <div className="mt-6 space-y-2 text-base leading-7 text-gray-600">
                 <p>
                   Bukit Changgang: 017-874 8600,{' '}
-                  <a href="mailto:farmasialdebc@gmail.com" className="hover:text-[#00aced]">
+                  <a href="mailto:farmasialdebc@gmail.com" className="hover:text-primary">
                     farmasialdebc@gmail.com
                   </a>
                 </p>
                 <p>
                   Salak Tinggi: 017-648 4050,{' '}
-                  <a href="mailto:farmasialdesalaktinggi@gmail.com" className="hover:text-[#00aced]">
+                  <a href="mailto:farmasialdesalaktinggi@gmail.com" className="hover:text-primary">
                     farmasialdesalaktinggi@gmail.com
                   </a>
                 </p>
